@@ -1,0 +1,298 @@
+{
+  "curso": "1° Medio",
+  "asignaturas": [
+    {
+      "id": "fis",
+      "nombre": "Física"
+    },
+    {
+      "id": "bio",
+      "nombre": "Biología"
+    }
+  ],
+  "trabajos": [
+    {
+      "id": "fis-n1-lab1",
+      "asignatura": "fis",
+      "grupo": "Nota 1 · Actividades Unidad 2 · 30%",
+      "nombre": "Nota 1 - Laboratorio 1: Óptica Geométrica",
+      "url": "https://ezesal93.github.io/claseshtml/Fisica-1M/guia_optica_geometrica_phet.html",
+      "fecha": "",
+      "acumulativa": false
+    },
+    {
+      "id": "fis-n1-lab2",
+      "asignatura": "fis",
+      "grupo": "Nota 1 · Actividades Unidad 2 · 30%",
+      "nombre": "Nota 2 - Laboratorio 2: Cámara Estenopeica (video explicativo)",
+      "url": "https://www.youtube.com/watch?v=TkinTFpb6jA",
+      "fecha": "",
+      "acumulativa": true
+    },
+    {
+      "id": "fis-n2-sismos",
+      "asignatura": "fis",
+      "grupo": "Nota 2 · Actividades Unidad 3 · 30%",
+      "nombre": "Nota 2 - Los sismos: ondas que revelan el interior de la Tierra",
+      "url": "https://drive.google.com/file/d/1t6gcZ5RKKn55WOWOpaNVdxHMqyuJNhv2/view?usp=sharing",
+      "fecha": "",
+      "acumulativa": true
+    },
+    {
+      "id": "fis-n3-universo",
+      "asignatura": "fis",
+      "grupo": "Nota 3 · Actividades Unidad 4 · 30%",
+      "nombre": "Papelógrafo: El Universo: modelos, científicos y el Big-Bang",
+      "url": "https://drive.google.com/file/d/1_gXFWzZ0xvHx3y-imtrDNRCX5lH1kRHP/view?usp=sharing",
+      "fecha": "",
+      "acumulativa": false
+    },
+    {
+      "id": "bio-n1-g1",
+      "asignatura": "bio",
+      "grupo": "Nota 1 · Actividades Unidad 2 · 30%",
+      "nombre": "Guía 1 - Laboratorio Dinámica Poblacional",
+      "url": "https://script.google.com/macros/s/AKfycbxGV9NOTVsn-qik85wmlOPaa_qEhaQt6ObUTyaaD-Mv-KVKMEngGIOCl5LorykZlQBwGA/exec",
+      "fecha": "",
+      "acumulativa": true
+    },
+    {
+      "id": "bio-n1-g2",
+      "asignatura": "bio",
+      "grupo": "Nota 1 · Actividades Unidad 2 · 30%",
+      "nombre": "Guía 2 - Infografía: Interacciones Biológicas en la Selva Valdiviana",
+      "url": "https://drive.google.com/file/d/11jD5zQsJyy3fc1TZOu-Sd6Zeib4XsudM/view?usp=sharing",
+      "fecha": "",
+      "acumulativa": true
+    },
+    {
+      "id": "bio-n2-flujo",
+      "asignatura": "bio",
+      "grupo": "Nota 2 · Actividades Unidad 3 · 30%",
+      "nombre": "Nota 1 - Guía Flujo de la Energía y Ciclo de la Materia",
+      "url": "https://drive.google.com/file/d/1NB2YIyAWg0xkj7HL_CFqnsgxS4e4DkX2/view?usp=sharing",
+      "fecha": "",
+      "acumulativa": true
+    },
+    {
+      "id": "bio-n2-impacto",
+      "asignatura": "bio",
+      "grupo": "Nota 2 · Actividades Unidad 3 · 30%",
+      "nombre": "Nota 2 - Guía Impacto Antropogénico en el Ecosistema",
+      "url": "https://drive.google.com/file/d/1o6ewrl-Nrc4-G0aev7GAUJWCwHvq7WvU/view?usp=sharing",
+      "fecha": "",
+      "acumulativa": true
+    },
+    {
+      "id": "bio-n3-fotosintesis",
+      "asignatura": "bio",
+      "grupo": "Nota 3 · Actividades Unidad 4 · 30%",
+      "nombre": "Guía Fotosíntesis: energía, materia y la vida en el planeta",
+      "url": "https://drive.google.com/file/d/1Rk2-d-7kLVFvkxFrZna8JzhFh5kpISq6/view?usp=sharing",
+      "fecha": "",
+      "acumulativa": false
+    }
+  ],
+  "alumnos": [
+    {
+      "nombre": "Vicente André Angulo",
+      "pendientes": []
+    },
+    {
+      "nombre": "Maria Ximena Arias",
+      "pendientes": []
+    },
+    {
+      "nombre": "Maria Pia Avalos",
+      "pendientes": []
+    },
+    {
+      "nombre": "Sofia Ignacia Benavides",
+      "pendientes": []
+    },
+    {
+      "nombre": "Esteban Luciano Bernan",
+      "pendientes": []
+    },
+    {
+      "nombre": "Martin Andres Bravo",
+      "pendientes": []
+    },
+    {
+      "nombre": "Abigail Martina Carter",
+      "pendientes": []
+    },
+    {
+      "nombre": "Vicente Agustin Contreras",
+      "pendientes": []
+    },
+    {
+      "nombre": "Agustina Maribel Diaz",
+      "pendientes": []
+    },
+    {
+      "nombre": "Bastian Alonso Estrada",
+      "pendientes": []
+    },
+    {
+      "nombre": "Avril Ivana Fraissinet",
+      "pendientes": []
+    },
+    {
+      "nombre": "Alvaro Dilan Alexis Fuentes",
+      "pendientes": []
+    },
+    {
+      "nombre": "Juan Luis Antonio Gallego",
+      "pendientes": []
+    },
+    {
+      "nombre": "Carlos Martin Gilbert",
+      "pendientes": []
+    },
+    {
+      "nombre": "Joaquin Emilio Gonzalez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Leonor Emilia Gonzalez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Gabriel Andres Gutierrez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Maira Antonella Guzman",
+      "pendientes": []
+    },
+    {
+      "nombre": "Almendra Monserratt Alejandra Hernandez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Agustina Isidora Lara",
+      "pendientes": []
+    },
+    {
+      "nombre": "Isamar Esperanza Martinez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Franco Nicolas Muñoz",
+      "pendientes": []
+    },
+    {
+      "nombre": "Cristobal Antonio Olivares",
+      "pendientes": []
+    },
+    {
+      "nombre": "Isabella Pascal Oliver",
+      "pendientes": []
+    },
+    {
+      "nombre": "Joaquin Andres Oyarce",
+      "pendientes": []
+    },
+    {
+      "nombre": "Martin Ignacio Oyarce",
+      "pendientes": []
+    },
+    {
+      "nombre": "Aaron Emilio Padilla",
+      "pendientes": []
+    },
+    {
+      "nombre": "Emilia Daniela Palma",
+      "pendientes": []
+    },
+    {
+      "nombre": "Franco Alonso Paredes",
+      "pendientes": []
+    },
+    {
+      "nombre": "Nicolas Alexis Parra",
+      "pendientes": []
+    },
+    {
+      "nombre": "Matias Ricardo Perez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Catalina Alejandra Quintana",
+      "pendientes": []
+    },
+    {
+      "nombre": "Agustin Rhel",
+      "pendientes": []
+    },
+    {
+      "nombre": "Martin Alexander Rojas",
+      "pendientes": []
+    },
+    {
+      "nombre": "Javiera Fernanda Saez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Catalina Belen Santana",
+      "pendientes": []
+    },
+    {
+      "nombre": "Juan Pablo Sobarzo",
+      "pendientes": []
+    },
+    {
+      "nombre": "Martina Ignacia Toirkens",
+      "pendientes": []
+    },
+    {
+      "nombre": "Emilia Trinidad Toro",
+      "pendientes": []
+    },
+    {
+      "nombre": "Benjamin Ignacio Torres",
+      "pendientes": []
+    },
+    {
+      "nombre": "Borja Tomas Vargas",
+      "pendientes": []
+    },
+    {
+      "nombre": "Benjamin Ignacio Zúñiga",
+      "pendientes": []
+    },
+    {
+      "nombre": "Luciano Nicolas Zuñiga",
+      "pendientes": []
+    },
+    {
+      "nombre": "Catalina Paz Zurita",
+      "pendientes": []
+    },
+    {
+      "nombre": "Zenobia Analich Marquez",
+      "pendientes": []
+    },
+    {
+      "nombre": "Constanza Alejandra Matus",
+      "pendientes": []
+    },
+    {
+      "nombre": "Cristian Joaquin Romero",
+      "pendientes": []
+    },
+    {
+      "nombre": "Rosmary Catalina Vidal",
+      "pendientes": []
+    },
+    {
+      "nombre": "Jose Manuel Garrido",
+      "pendientes": []
+    },
+    {
+      "nombre": "Martina Ignacia Gonzalez",
+      "pendientes": []
+    }
+  ]
+}

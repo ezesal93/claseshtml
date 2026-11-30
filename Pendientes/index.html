@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabajos Pendientes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f4f6f9; color: #1a1a2e; min-height: 100vh; padding: 2rem 1rem; }
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { font-size: 1.9rem; font-weight: 700; }
+    header p { color: #555; margin-top: 0.4rem; font-size: 0.95rem; }
+    main { max-width: 1100px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    /* ---------- Vista alumno ---------- */
+    .buscar { display: block; width: 100%; max-width: 420px; margin: 0 auto 1.25rem; padding: 0.7rem 1rem; font-size: 1rem; border: 1px solid #cfd5e3; border-radius: 10px; background: #fff; }
+    .nombres { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.6rem; }
+    .nombres button { text-align: left; padding: 0.75rem 1rem; font-size: 0.95rem; background: #fff; border: 1px solid #e0e4ef; border-radius: 10px; cursor: pointer; color: #2c3e6e; transition: background .15s, border-color .15s; }
+    .nombres button:hover { background: #f0f4ff; border-color: #4e6ef2; }
+
+    .detalle { background: #fff; border: 1px solid #e0e4ef; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .volver { background: none; border: none; color: #4e6ef2; font-size: 0.95rem; cursor: pointer; margin-bottom: 1rem; }
+    .detalle h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .resumen { color: #555; margin-bottom: 1.25rem; }
+    .asig { border-radius: 12px; border: 1px solid #e0e4ef; overflow: hidden; margin-bottom: 1rem; }
+    .asig-head { color: #fff; padding: 0.7rem 1rem; font-weight: 600; display: flex; justify-content: space-between; gap: 1rem; }
+    .asig ul { list-style: none; }
+    .asig li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.65rem 1rem; border-top: 1px solid #f0f0f0; }
+    .asig li a { color: #2c3e6e; font-weight: 500; text-decoration: none; }
+    .asig li a:hover { text-decoration: underline; }
+    .fecha { font-size: 0.8rem; color: #777; white-space: nowrap; }
+    .fecha.vencida { color: #c0392b; font-weight: 600; }
+    .asig li.grupo { background: #f6f7fb; font-size: 0.8rem; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: .03em; padding: 0.45rem 1rem; }
+    .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; color: #8a5a00; background: #fff1cc; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+    .vacio { text-align: center; color: #777; padding: 2rem 1rem; }
+    .al-dia { padding: 0.7rem 1rem; color: #1a9e75; font-weight: 500; }
+    .todo-ok { text-align: center; padding: 2rem 1rem; font-size: 1.15rem; color: #1a9e75; font-weight: 600; }
+
+    /* ---------- Vista profesor ---------- */
+    .barra { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    .btn { padding: 0.55rem 0.9rem; font-size: 0.88rem; border-radius: 8px; border: 1px solid #cfd5e3; background: #fff; cursor: pointer; color: #1a1a2e; }
+    .btn:hover { background: #f0f4ff; }
+    .btn.prim { background: #4e6ef2; border-color: #4e6ef2; color: #fff; }
+    .btn.prim:hover { background: #3c5ae0; }
+    .btn.peligro { color: #c0392b; }
+    .aviso { background: #fff8e1; border: 1px solid #f1d27a; color: #6b5300; padding: 0.7rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.9rem; }
+    .tabla-wrap { overflow-x: auto; background: #fff; border: 1px solid #e0e4ef; border-radius: 12px; }
+    table { border-collapse: collapse; font-size: 0.85rem; min-width: 100%; }
+    th, td { border-bottom: 1px solid #eef0f5; border-right: 1px solid #eef0f5; padding: 0.45rem 0.6rem; text-align: center; }
+    th.asig-th { color: #fff; font-weight: 600; }
+    th.grupo-th { font-size: 0.75rem; font-weight: 600; color: #555; background: #f6f7fb; }
+    th.trab { font-weight: 500; max-width: 140px; vertical-align: bottom; }
+    th.trab a { color: #2c3e6e; }
+    th.trab .x, td .x { background: none; border: none; color: #c0392b; cursor: pointer; font-size: 0.8rem; margin-left: 4px; }
+    td.nom, th.nom { text-align: left; position: sticky; left: 0; background: #fff; white-space: nowrap; z-index: 1; }
+    td.cuenta { font-weight: 600; }
+    td input { width: 18px; height: 18px; cursor: pointer; accent-color: #c0392b; }
+    tbody tr:hover td { background: #fafbff; }
+    .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .forms form { background: #fff; border: 1px solid #e0e4ef; border-radius: 12px; padding: 1rem; display: grid; gap: 0.5rem; }
+    .forms h3 { font-size: 1rem; }
+    .forms input, .forms select, .forms textarea { padding: 0.5rem 0.7rem; font-size: 0.9rem; border: 1px solid #cfd5e3; border-radius: 8px; font-family: inherit; width: 100%; }
+    .ayuda { font-size: 0.85rem; color: #555; margin-top: 1rem; line-height: 1.5; }
+
+    #error { text-align: center; color: #c0392b; margin-top: 2rem; }
+    footer { text-align: center; margin-top: 3rem; font-size: 0.8rem; color: #aaa; }
+    footer a { color: #aaa; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>📋 Trabajos Pendientes</h1>
+  <p id="subtitulo">Cargando…</p>
+</header>
+
+<main>
+  <!-- Vista alumno: lista de nombres -->
+  <section id="vista-lista" class="hidden">
+    <input id="buscar" class="buscar" type="search" placeholder="🔍 Busca tu nombre…" autocomplete="off" />
+    <div id="nombres" class="nombres"></div>
+  </section>
+
+  <!-- Vista alumno: detalle -->
+  <section id="vista-detalle" class="detalle hidden">
+    <button class="volver" id="volver">← Volver a la lista</button>
+    <h2 id="det-nombre"></h2>
+    <p class="resumen" id="det-resumen"></p>
+    <div id="det-asignaturas"></div>
+  </section>
+
+  <!-- Vista profesor -->
+  <section id="vista-profe" class="hidden">
+    <div id="aviso-borrador" class="aviso hidden">
+      Tienes cambios guardados en este navegador que todavía no están publicados.
+      Descarga el archivo y súbelo al repo para que los alumnos los vean.
+    </div>
+    <div class="barra">
+      <button class="btn prim" id="descargar">⬇ Descargar pendientes.json</button>
+      <button class="btn" id="copiar">📋 Copiar JSON</button>
+      <button class="btn peligro" id="descartar">Descartar cambios locales</button>
+      <a class="btn" href="./">👁 Ver como alumno</a>
+    </div>
+    <div class="tabla-wrap"><table id="tabla"></table></div>
+
+    <div class="forms">
+      <form id="form-trabajo">
+        <h3>➕ Agregar trabajo</h3>
+        <select id="ft-asig" required></select>
+        <input id="ft-grupo" list="grupos" placeholder="Nota (ej: Nota 1 · Actividades Unidad 2 · 30%)" />
+        <datalist id="grupos"></datalist>
+        <input id="ft-nombre" placeholder="Nombre del trabajo" required />
+        <input id="ft-url" placeholder="Enlace a guía o rúbrica (https://…)" />
+        <input id="ft-fecha" type="date" />
+        <label style="font-size:.85rem"><input type="checkbox" id="ft-acum" style="width:auto"> Es acumulativa (*)</label>
+        <label style="font-size:.85rem"><input type="checkbox" id="ft-todos" checked style="width:auto"> Marcar como pendiente para todos</label>
+        <button class="btn prim" type="submit">Agregar trabajo</button>
+      </form>
+      <form id="form-alumnos">
+        <h3>➕ Agregar alumnos</h3>
+        <textarea id="fa-nombres" rows="6" placeholder="Un nombre por línea" required></textarea>
+        <button class="btn prim" type="submit">Agregar alumnos</button>
+      </form>
+    </div>
+    <p class="ayuda">
+      ☑ marcado = <b>pendiente</b>. Cuando un alumno entregue, desmarca la casilla.<br>
+      Los cambios se guardan solo en este navegador. Para publicarlos: <b>Descargar pendientes.json</b>,
+      reemplaza el archivo en la carpeta <code>Pendientes/</code> del repo y haz commit + push.
+    </p>
+  </section>
+
+  <p id="error" class="hidden">No se pudo cargar pendientes.json.</p>
+</main>
+
+<footer>
+  <span id="pie-alumno">Si crees que hay un error, habla con tu profesor. · <a href="?profe">Profesor</a></span>
+</footer>
+
+<script>
+  const COLORES = ['#4e6ef2', '#1a9e75', '#d85a30', '#9b59b6', '#2980b9', '#e67e22'];
+  const CLAVE_LOCAL = 'pendientes-borrador';
+  const esProfe = new URLSearchParams(location.search).has('profe');
+  const $ = id => document.getElementById(id);
+  let datos = null;
+
+  function el(tag, props = {}, ...hijos) {
+    const e = document.createElement(tag);
+    Object.assign(e, props);
+    hijos.forEach(h => e.append(h));
+    return e;
+  }
+  function color(i) { return COLORES[i % COLORES.length]; }
+  function fechaTexto(f) {
+    if (!f) return '';
+    const [a, m, d] = f.split('-');
+    return `${d}/${m}/${a}`;
+  }
+  function vencida(f) {
+    if (!f) return false;
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    return new Date(f + 'T00:00:00') < hoy;
+  }
+  function trabajosDe(asigId) { return datos.trabajos.filter(t => t.asignatura === asigId); }
+  // Agrupa trabajos por "grupo" (la nota), respetando el orden en que aparecen.
+  function porGrupo(lista) {
+    const mapa = new Map();
+    lista.forEach(t => {
+      const g = t.grupo || '';
+      if (!mapa.has(g)) mapa.set(g, []);
+      mapa.get(g).push(t);
+    });
+    return [...mapa.entries()].map(([grupo, trabajos]) => ({ grupo, trabajos }));
+  }
+  function etiquetaAcum() { return el('span', { className: 'tag', textContent: 'Acumulativa', title: 'Es parte de una nota que se forma con varias actividades' }); }
+
+  // ---------- Carga ----------
+  fetch('pendientes.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    .then(publicado => {
+      datos = publicado;
+      if (esProfe) {
+        try {
+          const local = localStorage.getItem(CLAVE_LOCAL);
+          if (local) { datos = JSON.parse(local); $('aviso-borrador').classList.remove('hidden'); }
+        } catch (e) {}
+        iniciarProfe();
+      } else {
+        iniciarAlumno();
+      }
+    })
+    .catch(() => { $('error').classList.remove('hidden'); $('subtitulo').textContent = ''; });
+
+  // ---------- Vista alumno ----------
+  function iniciarAlumno() {
+    $('subtitulo').textContent = `${datos.curso} · Pincha tu nombre para ver qué te falta entregar`;
+    const cont = $('nombres');
+    if (!datos.alumnos.length) {
+      cont.append(el('p', { className: 'vacio', textContent: 'Todavía no hay alumnos cargados.' }));
+      $('buscar').classList.add('hidden');
+    }
+    const ordenados = [...datos.alumnos].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    ordenados.forEach(al => {
+      const b = el('button', { textContent: al.nombre });
+      b.dataset.busca = al.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      b.onclick = () => mostrarAlumno(al);
+      cont.append(b);
+    });
+    $('buscar').oninput = e => {
+      const q = e.target.value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+      cont.querySelectorAll('button').forEach(b => b.classList.toggle('hidden', !b.dataset.busca.includes(q)));
+    };
+    $('volver').onclick = () => {
+      $('vista-detalle').classList.add('hidden');
+      $('vista-lista').classList.remove('hidden');
+    };
+    $('vista-lista').classList.remove('hidden');
+  }
+
+  function mostrarAlumno(al) {
+    const pend = new Set(al.pendientes);
+    const total = datos.trabajos.filter(t => pend.has(t.id)).length;
+    $('det-nombre').textContent = al.nombre;
+    $('det-resumen').textContent = total === 0
+      ? ''
+      : `Tienes ${total} trabajo${total === 1 ? '' : 's'} pendiente${total === 1 ? '' : 's'} en total.`;
+    const cont = $('det-asignaturas');
+    cont.innerHTML = '';
+    if (total === 0) {
+      cont.append(el('div', { className: 'todo-ok', textContent: '🎉 ¡Estás al día en todas las asignaturas!' }));
+    } else {
+      datos.asignaturas.forEach((as, i) => {
+        const lista = trabajosDe(as.id).filter(t => pend.has(t.id));
+        const head = el('div', { className: 'asig-head' },
+          el('span', { textContent: as.nombre }),
+          el('span', { textContent: lista.length ? `${lista.length} pendiente${lista.length === 1 ? '' : 's'}` : '✔' }));
+        head.style.background = color(i);
+        const caja = el('div', { className: 'asig' }, head);
+        if (lista.length === 0) {
+          caja.append(el('div', { className: 'al-dia', textContent: '✔ Al día en esta asignatura' }));
+        } else {
+          const ul = el('ul');
+          porGrupo(lista).forEach(({ grupo, trabajos }) => {
+          if (grupo) ul.append(el('li', { className: 'grupo', textContent: grupo }));
+          trabajos.forEach(t => {
+            const enlace = t.url
+              ? el('a', { href: t.url, target: '_blank', rel: 'noopener', textContent: '📄 ' + t.nombre })
+              : el('span', { textContent: '📄 ' + t.nombre });
+            const izq = el('span', {}, enlace);
+            if (t.acumulativa) izq.append(etiquetaAcum());
+            const li = el('li', {}, izq);
+            if (t.fecha) {
+              li.append(el('span', {
+                className: 'fecha' + (vencida(t.fecha) ? ' vencida' : ''),
+                textContent: (vencida(t.fecha) ? 'Atrasado · ' : 'Entrega: ') + fechaTexto(t.fecha)
+              }));
+            }
+            ul.append(li);
+          });
+          });
+          caja.append(ul);
+        }
+        cont.append(caja);
+      });
+    }
+    $('vista-lista').classList.add('hidden');
+    $('vista-detalle').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Vista profesor ----------
+  function guardarLocal() {
+    try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify(datos)); } catch (e) {}
+    $('aviso-borrador').classList.remove('hidden');
+  }
+
+  function iniciarProfe() {
+    $('subtitulo').textContent = `${datos.curso} · Modo profesor`;
+    $('pie-alumno').classList.add('hidden');
+    const sel = $('ft-asig');
+    datos.asignaturas.forEach(as => sel.append(el('option', { value: as.id, textContent: as.nombre })));
+    [...new Set(datos.trabajos.map(t => t.grupo).filter(Boolean))]
+      .forEach(g => $('grupos').append(el('option', { value: g })));
+
+    $('form-trabajo').onsubmit = e => {
+      e.preventDefault();
+      const id = 't' + Date.now().toString(36);
+      datos.trabajos.push({
+        id, asignatura: sel.value,
+        grupo: $('ft-grupo').value.trim(),
+        nombre: $('ft-nombre').value.trim(),
+        url: $('ft-url').value.trim(),
+        fecha: $('ft-fecha').value,
+        acumulativa: $('ft-acum').checked
+      });
+      if ($('ft-todos').checked) datos.alumnos.forEach(a => a.pendientes.push(id));
+      e.target.reset(); $('ft-todos').checked = true;
+      guardarLocal(); dibujarTabla();
+    };
+    $('form-alumnos').onsubmit = e => {
+      e.preventDefault();
+      $('fa-nombres').value.split('\n').map(n => n.trim()).filter(Boolean)
+        .forEach(nombre => datos.alumnos.push({ nombre, pendientes: [] }));
+      e.target.reset();
+      guardarLocal(); dibujarTabla();
+    };
+    $('descargar').onclick = () => {
+      const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+      const a = el('a', { href: URL.createObjectURL(blob), download: 'pendientes.json' });
+      a.click(); URL.revokeObjectURL(a.href);
+    };
+    $('copiar').onclick = async () => {
+      try { await navigator.clipboard.writeText(JSON.stringify(datos, null, 2)); $('copiar').textContent = '✔ Copiado'; }
+      catch (e) { $('copiar').textContent = 'No se pudo copiar'; }
+      setTimeout(() => $('copiar').textContent = '📋 Copiar JSON', 1800);
+    };
+    $('descartar').onclick = () => {
+      if (!confirm('¿Descartar los cambios locales y volver a lo publicado?')) return;
+      try { localStorage.removeItem(CLAVE_LOCAL); } catch (e) {}
+      location.reload();
+    };
+
+    dibujarTabla();
+    $('vista-profe').classList.remove('hidden');
+  }
+
+  function dibujarTabla() {
+    const tabla = $('tabla');
+    tabla.innerHTML = '';
+    const grupos = datos.asignaturas.map((as, i) => ({ as, i, trabajos: trabajosDe(as.id) }));
+    const columnas = grupos.flatMap(g => g.trabajos);
+
+    // Fila 1: asignaturas
+    const f1 = el('tr', {}, el('th', { className: 'nom', rowSpan: 3, textContent: 'Alumno' }));
+    grupos.forEach(g => {
+      const th = el('th', { className: 'asig-th', colSpan: Math.max(g.trabajos.length, 1), textContent: g.as.nombre });
+      th.style.background = color(g.i);
+      f1.append(th);
+    });
+    f1.append(el('th', { rowSpan: 3, textContent: 'Total' }));
+    // Fila 2: notas (grupos)
+    const fg = el('tr');
+    grupos.forEach(g => {
+      if (!g.trabajos.length) { fg.append(el('th', { className: 'grupo-th' })); return; }
+      porGrupo(g.trabajos).forEach(n =>
+        fg.append(el('th', { className: 'grupo-th', colSpan: n.trabajos.length, textContent: n.grupo || '—' })));
+    });
+    // Fila 3: trabajos
+    const f2 = el('tr');
+    grupos.forEach(g => {
+      if (!g.trabajos.length) { f2.append(el('th', { className: 'trab', textContent: '—' })); return; }
+      // ordenados por nota para que calcen con la fila de notas
+      porGrupo(g.trabajos).flatMap(n => n.trabajos).forEach(t => {
+        const nombre = t.url ? el('a', { href: t.url, target: '_blank', textContent: t.nombre }) : t.nombre;
+        const x = el('button', { className: 'x', title: 'Eliminar trabajo', textContent: '✕' });
+        x.onclick = () => {
+          if (!confirm(`¿Eliminar "${t.nombre}"?`)) return;
+          datos.trabajos = datos.trabajos.filter(o => o.id !== t.id);
+          datos.alumnos.forEach(a => a.pendientes = a.pendientes.filter(p => p !== t.id));
+          guardarLocal(); dibujarTabla();
+        };
+        const th = el('th', { className: 'trab' }, nombre);
+        if (t.acumulativa) th.append(el('span', { textContent: ' *', title: 'Acumulativa' }));
+        th.append(x);
+        if (t.fecha) th.append(el('div', { className: 'fecha', textContent: fechaTexto(t.fecha) }));
+        f2.append(th);
+      });
+    });
+    tabla.append(el('thead', {}, f1, fg, f2));
+
+    // Filas alumnos
+    const tbody = el('tbody');
+    datos.alumnos
+      .map((al, idx) => ({ al, idx }))
+      .sort((a, b) => a.al.nombre.localeCompare(b.al.nombre, 'es'))
+      .forEach(({ al }) => {
+        const x = el('button', { className: 'x', title: 'Eliminar alumno', textContent: '✕' });
+        x.onclick = () => {
+          if (!confirm(`¿Eliminar a ${al.nombre}?`)) return;
+          datos.alumnos = datos.alumnos.filter(o => o !== al);
+          guardarLocal(); dibujarTabla();
+        };
+        const tr = el('tr', {}, el('td', { className: 'nom' }, al.nombre, x));
+        const cuenta = el('td', { className: 'cuenta' });
+        const actualizar = () => {
+          const n = columnas.filter(t => al.pendientes.includes(t.id)).length;
+          cuenta.textContent = n; cuenta.style.color = n ? '#c0392b' : '#1a9e75';
+        };
+        grupos.forEach(g => {
+          if (!g.trabajos.length) { tr.append(el('td')); return; }
+          porGrupo(g.trabajos).flatMap(n => n.trabajos).forEach(t => {
+            const cb = el('input', { type: 'checkbox', checked: al.pendientes.includes(t.id), title: t.nombre });
+            cb.onchange = () => {
+              al.pendientes = al.pendientes.filter(p => p !== t.id);
+              if (cb.checked) al.pendientes.push(t.id);
+              actualizar(); guardarLocal();
+            };
+            tr.append(el('td', {}, cb));
+          });
+        });
+        actualizar();
+        tr.append(cuenta);
+        tbody.append(tr);
+      });
+    tabla.append(tbody);
+  }
+</script>
+</body>
+</html>
