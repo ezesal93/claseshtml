@@ -1,6 +1,12 @@
 {
   "asignaturas": [
     {
+      "categoria": "📋 Trabajos Pendientes",
+      "archivos": [
+        { "nombre": "1° Medio: ¿Qué me falta entregar? (Física y Biología)", "url": "Pendientes/index.html" }
+      ]
+    },
+    {
       "categoria": "Biología 1M",
       "archivos": [
         { "nombre": "Guía 1: Evolución", "url": "Biologia-1M/guia-1-evolucion.html" },
