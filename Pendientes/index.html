@@ -15,8 +15,8 @@
 
     /* ---------- Vista alumno ---------- */
     .buscar { display: block; width: 100%; max-width: 420px; margin: 0 auto 1.25rem; padding: 0.7rem 1rem; font-size: 1rem; border: 1px solid #cfd5e3; border-radius: 10px; background: #fff; }
-    .nombres { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.6rem; }
-    .nombres button { text-align: left; padding: 0.75rem 1rem; font-size: 0.95rem; background: #fff; border: 1px solid #e0e4ef; border-radius: 10px; cursor: pointer; color: #2c3e6e; transition: background .15s, border-color .15s; }
+    .nombres { columns: 240px; column-gap: 0.6rem; }
+    .nombres button { display: block; width: 100%; margin-bottom: 0.6rem; break-inside: avoid; text-align: left; padding: 0.75rem 1rem; font-size: 0.95rem; background: #fff; border: 1px solid #e0e4ef; border-radius: 10px; cursor: pointer; color: #2c3e6e; transition: background .15s, border-color .15s; }
     .nombres button:hover { background: #f0f4ff; border-color: #4e6ef2; }
 
     .detalle { background: #fff; border: 1px solid #e0e4ef; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
@@ -174,7 +174,7 @@
   function etiquetaAcum() { return el('span', { className: 'tag', textContent: 'Acumulativa', title: 'Es parte de una nota que se forma con varias actividades' }); }
 
   // ---------- Carga ----------
-  fetch('pendientes.json', { cache: 'no-store' })
+  fetch('pendientes.json?v=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(); return r.json(); })
     .then(publicado => {
       datos = publicado;
