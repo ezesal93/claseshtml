@@ -96,75 +96,142 @@
   "alumnos": [
     {
       "nombre": "Angulo Peralta, Vicente André",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "fis-n3-universo",
+        "bio-n1-g1",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Arias Azócar, Maria Ximena",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "bio-n1-g2",
+        "bio-n2-flujo",
+        "bio-n2-impacto",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Avalos Alarcon, Maria Pia",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo"
+      ]
     },
     {
       "nombre": "Benavides Azócar, Sofia Ignacia",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Bernan Jarpa, Esteban Luciano",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Bravo Fernandez, Martin Andres",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n1-g1",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Carter Farias, Abigail Martina",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo"
+      ]
     },
     {
       "nombre": "Contreras Brevil, Vicente Agustin",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Diaz Cadagan, Agustina Maribel",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo"
+      ]
     },
     {
       "nombre": "Estrada Acuña, Bastian Alonso",
-      "pendientes": []
+      "pendientes": [
+        "fis-n1-lab2",
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Fraissinet Cea, Avril Ivana",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g1"
+      ]
     },
     {
       "nombre": "Gallego Alvarrán, Juan Luis Antonio",
-      "pendientes": []
+      "pendientes": [
+        "fis-n1-lab2",
+        "fis-n3-universo",
+        "bio-n1-g1",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Garrido Castillo, Jose Manuel",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Gonzalez Brevil, Joaquin Emilio",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Gonzalez Iglesias, Martina Ignacia",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo"
+      ]
     },
     {
       "nombre": "Gonzalez Jara, Leonor Emilia",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "bio-n2-impacto"
+      ]
     },
     {
       "nombre": "Gutierrez Martinez, Gabriel Andres",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Guzman Pinuer, Maira Antonella",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g1",
+        "bio-n2-flujo",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Hernandez Trujillo, Almendra Monserratt Alejandra",
@@ -172,7 +239,14 @@
     },
     {
       "nombre": "Lara Vasquez, Agustina Isidora",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "fis-n3-universo",
+        "bio-n1-g1",
+        "bio-n1-g2",
+        "bio-n2-flujo",
+        "bio-n2-impacto"
+      ]
     },
     {
       "nombre": "Martinez Asenjo, Isamar Esperanza",
@@ -180,67 +254,123 @@
     },
     {
       "nombre": "Matus Delgado, Constanza Alejandra",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Muñoz Navarro, Franco Nicolas",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "bio-n1-g1"
+      ]
     },
     {
       "nombre": "Olivares Peña, Cristobal Antonio",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo"
+      ]
     },
     {
       "nombre": "Oliver Opazo, Isabella Pascal",
-      "pendientes": []
+      "pendientes": [
+        "bio-n1-g1",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Oyarce Villanueva, Joaquin Andres",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Oyarce Villanueva, Martin Ignacio",
-      "pendientes": []
+      "pendientes": [
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Padilla Pinilla, Aaron Emilio",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n2-impacto"
+      ]
     },
     {
       "nombre": "Palma Millapán, Emilia Daniela",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g1",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Perez Sepulveda, Matias Ricardo",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo"
+      ]
     },
     {
       "nombre": "Quintana Carrasco, Catalina Alejandra",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "bio-n1-g1",
+        "bio-n1-g2",
+        "bio-n2-impacto"
+      ]
     },
     {
       "nombre": "Rhel Macaya, Agustin",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n2-flujo",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Rojas Hormazabal, Martin Alexander",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Saez Ortiz, Javiera Fernanda",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Santana Valdes, Catalina Belen",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n2-flujo"
+      ]
     },
     {
       "nombre": "Sobarzo Seguel, Juan Pablo",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Toirkens Gomez, Martina Ignacia",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Toro Bustos, Emilia Trinidad",
@@ -248,23 +378,39 @@
     },
     {
       "nombre": "Torres Riquelme, Benjamin Ignacio",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2",
+        "bio-n3-fotosintesis"
+      ]
     },
     {
       "nombre": "Vargas Reyes, Borja Tomas",
-      "pendientes": []
+      "pendientes": [
+        "fis-n2-sismos",
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Vidal Castillo, Rosmary Catalina",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Zúñiga Müller, Benjamin Ignacio",
-      "pendientes": []
+      "pendientes": [
+        "fis-n3-universo",
+        "bio-n1-g2"
+      ]
     },
     {
       "nombre": "Zurita Villanueva, Catalina Paz",
-      "pendientes": []
+      "pendientes": [
+        "bio-n3-fotosintesis"
+      ]
     }
   ]
 }
