@@ -142,6 +142,14 @@
   const esProfe = new URLSearchParams(location.search).has('profe');
   const $ = id => document.getElementById(id);
   let datos = null;
+  let baseActual = '';
+  // Huella simple del archivo publicado, para saber si un borrador local quedó obsoleto.
+  function huella(obj) {
+    const s = JSON.stringify(obj);
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return s.length + ':' + h;
+  }
 
   function el(tag, props = {}, ...hijos) {
     const e = document.createElement(tag);
@@ -178,10 +186,17 @@
     .then(r => { if (!r.ok) throw new Error(); return r.json(); })
     .then(publicado => {
       datos = publicado;
+      baseActual = huella(publicado);
       if (esProfe) {
         try {
-          const local = localStorage.getItem(CLAVE_LOCAL);
-          if (local) { datos = JSON.parse(local); $('aviso-borrador').classList.remove('hidden'); }
+          const local = JSON.parse(localStorage.getItem(CLAVE_LOCAL) || 'null');
+          // Solo se usa el borrador si se hizo sobre la versión publicada actual.
+          if (local && local.base === baseActual && local.datos) {
+            datos = local.datos;
+            $('aviso-borrador').classList.remove('hidden');
+          } else if (local) {
+            localStorage.removeItem(CLAVE_LOCAL);
+          }
         } catch (e) {}
         iniciarProfe();
       } else {
@@ -269,7 +284,7 @@
 
   // ---------- Vista profesor ----------
   function guardarLocal() {
-    try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify(datos)); } catch (e) {}
+    try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify({ base: baseActual, datos })); } catch (e) {}
     $('aviso-borrador').classList.remove('hidden');
   }
 
